@@ -1,0 +1,171 @@
+:root{
+    --bg: #f4f4f4;
+    --text-color: #222;
+    --board-bg: #fff;
+    --cell-bg: #fafafa;
+    --prefilled-bg: #e0e0e0;
+    --subgrid-bg: #f7fbff;
+    --header-bg: #f0f0f0;
+    --header-text: #111;
+    --accent: #1976d2;
+    --accent-hover: #1565c0;
+    --incorrect-bg: #ffcdd2;
+    --incorrect-color: #b71c1c;
+    --correct-bg: #e8f5e9;
+    --correct-color: #1b5e20;
+    --invalid-entry-bg: #ffe3e3;
+    --invalid-entry-color: #d32f2f;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-color);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin-top: 30px;
+    color: var(--text-color);
+}
+
+#sudoku-board {
+    display: inline-block;
+    margin: 30px auto;
+    border: 4px solid #333;
+    background: var(--board-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.sudoku-row {
+    display: flex;
+}
+
+.sudoku-cell {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #bbb;
+    text-align: center;
+    font-size: 20px;
+    outline: none;
+    background: var(--cell-bg);
+    transition: background 0.2s, color 0.2s, border 0.2s;
+}
+
+.sudoku-cell:focus {
+    background: rgba(224,247,250,0.6);
+}
+
+.sudoku-cell.prefilled {
+    background: var(--prefilled-bg);
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.sudoku-cell.subgrid-even {
+    background: var(--subgrid-bg);
+}
+
+.sudoku-cell.incorrect {
+    background: var(--incorrect-bg);
+    color: var(--incorrect-color);
+    border: 2px solid var(--incorrect-color);
+}
+
+.sudoku-cell.correct {
+    background: var(--correct-bg);
+    color: var(--correct-color);
+    border: 2px solid var(--correct-color);
+}
+
+.sudoku-cell.invalid-entry {
+    background: var(--invalid-entry-bg);
+    color: var(--invalid-entry-color);
+    border: 2px solid var(--invalid-entry-color);
+}
+
+.sudoku-cell:nth-child(3),
+.sudoku-cell:nth-child(6) {
+    border-right: 3px solid #333;
+}
+
+.sudoku-row:nth-child(3) .sudoku-cell,
+.sudoku-row:nth-child(6) .sudoku-cell {
+    border-bottom: 3px solid #333;
+}
+
+.controls {
+    margin: 20px auto;
+}
+
+button {
+    padding: 8px 18px;
+    margin: 0 8px;
+    font-size: 16px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+#message {
+    margin-left: 20px;
+    font-size: 16px;
+    color: #d32f2f;
+}
+
+:root.dark {
+    --bg: #121212;
+    --text-color: #eaeaea;
+    --board-bg: #1e1e1e;
+    --cell-bg: #161616;
+    --prefilled-bg: #2a2a2a;
+    --subgrid-bg: #121827;
+    --header-bg: #2a2a2a;
+    --header-text: #eaeaea;
+    --accent: #64b5f6;
+    --accent-hover: #42a5f5;
+    --incorrect-bg: #5f2a2a;
+    --incorrect-color: #ff8a80;
+    --correct-bg: #16321a;
+    --correct-color: #81c784;
+}
+
+#message {
+    margin-left: 20px;
+    font-size: 16px;
+    color: #d32f2f;
+}
+
+.scoreboard {
+    display: block;
+    margin: 20px auto;
+    width: 520px;
+    text-align: left;
+}
+
+.scoreboard h2 {
+    margin: 6px 0;
+}
+
+#score-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#score-table th, #score-table td {
+    border: 1px solid #ddd;
+    padding: 6px 8px;
+}
+
+#score-table th {
+    background: var(--header-bg);
+    color: var(--header-text);
+}

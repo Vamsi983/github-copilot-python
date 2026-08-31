@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sudoku Game</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <h1>Sudoku Game</h1>
+  <div id="sudoku-board"></div>
+  <div id="scoreboard" class="scoreboard">
+    <h2>Top 10 Scores</h2>
+    <table id="score-table">
+      <thead>
+        <tr><th>Rank</th><th>Name</th><th>Time</th><th>Difficulty</th><th>Hints</th></tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+  <div class="controls">
+    <label for="difficulty-select">Difficulty:</label>
+    <select id="difficulty-select">
+      <option value="Easy">Easy</option>
+      <option value="Medium" selected>Medium</option>
+      <option value="Hard">Hard</option>
+    </select>
+    <button id="theme-toggle">Toggle Dark Mode</button>
+    <button id="new-game">New Game</button>
+    <button id="check-solution">Check Solution</button>
+    <button id="hint-button">Hint</button>
+    <span id="timer">00:00</span>
+    <span id="message"></span>
+  </div>
+  <script src="/static/main.js"></script>
+</body>
+</html>
